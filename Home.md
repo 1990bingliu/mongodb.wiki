@@ -53,3 +53,56 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 ```
 
+5. 查看配置文件
+配置文件路径在 `/etc/mongod.conf`
+
+```
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb   #数据库存储路径
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true     #以追加的方式写入日志
+  path: /var/log/mongodb/mongod.log   #日志文件路径
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 127.0.0.1   #绑定监听的ip 127.0.0.1只能监听本地的连接，可以改为0.0.0.0
+
+
+#processManagement:
+
+#security:
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
+```
+
+6. 启动MongoDb
+```
+sudo serivce mongod statrt # 启动守护进程
+sudo service mongod stop   # 关闭
+```
